@@ -18,7 +18,7 @@
   </head>
   <body>
     <div class="container py-4">
-      <h1 class="text-center">Django To-Do Application</h1>
+      <h1 class="text-center">Django To-Do App</h1>
       <h5 class="text-center mb-5 text-muted">{% now "jS F Y" %}</h5>
 
       <!-- Task Lists -->
@@ -30,26 +30,19 @@
               <h5 class="mb-0">Tasks</h5>
             </div>
             <ul class="list-group list-group-flush" id="taskList">
+
+                {% for task in incompleted_task %}
               <li
                 class="list-group-item d-flex justify-content-between align-items-center"
               >
-                Buy groceries
+                {{ task }}
                 <div>
                   <button class="btn btn-sm btn-warning">Edit</button>
                   <button class="btn btn-sm btn-success">Complete</button>
                   <button class="btn btn-sm btn-danger">Delete</button>
                 </div>
               </li>
-              <li
-                class="list-group-item d-flex justify-content-between align-items-center"
-              >
-                Complete homework
-                <div>
-                  <button class="btn btn-sm btn-warning">Edit</button>
-                  <button class="btn btn-sm btn-success">Complete</button>
-                  <button class="btn btn-sm btn-danger">Delete</button>
-                </div>
-              </li>
+            {% endfor %}
             </ul>
           </div>
         </div>
@@ -61,15 +54,17 @@
               <h5 class="mb-0">Completed Tasks</h5>
             </div>
             <ul class="list-group list-group-flush" id="completedList">
+                {% for task in completed_task %}
               <li
                 class="list-group-item d-flex justify-content-between align-items-center"
               >
-                <span class="text-decoration-line-through">Read a book</span>
+                <span class="text-decoration-line-through">{{ task }}</span>
                 <div>
                   <button class="btn btn-sm btn-warning">Edit</button>
                   <button class="btn btn-sm btn-danger">Delete</button>
                 </div>
               </li>
+              {% endfor %}
             </ul>
           </div>
         </div>
@@ -78,12 +73,14 @@
       <!-- Add Task -->
       <div class="card shadow-sm">
         <div class="card-body">
-          <form class="row g-3">
+          <form class="row g-3" method="POST" action="{% url 'add_task' %}">
+            {% csrf_token %}
             <div class="col-md-10">
               <input
                 type="text"
                 class="form-control"
                 placeholder="Enter new task"
+                name="task"
                 required
               />
             </div>
