@@ -30,19 +30,26 @@
               <h5 class="mb-0">Tasks</h5>
             </div>
             <ul class="list-group list-group-flush" id="taskList">
-
-                {% for task in incompleted_task %}
+              {% for task in incompleted_task %}
               <li
                 class="list-group-item d-flex justify-content-between align-items-center"
               >
                 {{ task }}
                 <div>
-                  <button class="btn btn-sm btn-warning">Edit</button>
-                  <button class="btn btn-sm btn-success">Complete</button>
-                  <button class="btn btn-sm btn-danger">Delete</button>
+                  <a href="{% url 'mark_as_done' task.pk %}"
+                    ><button class="btn btn-sm btn-success">
+                      Mark as done
+                    </button></a
+                  >
+                  <a href="{% url 'edit_task' task.pk %}">
+                    <button class="btn btn-sm btn-warning">Edit</button></a
+                  >
+                  <a href="{% url 'delete_task' task.pk %}"
+                    ><button class="btn btn-sm btn-danger">Delete</button></a
+                  >
                 </div>
               </li>
-            {% endfor %}
+              {% endfor %}
             </ul>
           </div>
         </div>
@@ -54,14 +61,18 @@
               <h5 class="mb-0">Completed Tasks</h5>
             </div>
             <ul class="list-group list-group-flush" id="completedList">
-                {% for task in completed_task %}
+              {% for task in completed_task %}
               <li
                 class="list-group-item d-flex justify-content-between align-items-center"
               >
                 <span class="text-decoration-line-through">{{ task }}</span>
                 <div>
-                  <button class="btn btn-sm btn-warning">Edit</button>
-                  <button class="btn btn-sm btn-danger">Delete</button>
+                  <a href="{% url 'mark_as_undone' task.pk %}"
+                    ><button class="btn btn-sm btn-warning">Undo</button></a
+                  >
+                  <a href="{% url 'delete_task' task.pk %}"
+                    ><button class="btn btn-sm btn-danger">Delete</button></a
+                  >
                 </div>
               </li>
               {% endfor %}
